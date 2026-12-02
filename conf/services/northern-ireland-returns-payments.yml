@@ -6,14 +6,14 @@ serviceUrl: /pay-vat-on-goods-sold-to-eu/northern-ireland-returns-payments
 contactFrontendServiceId: one-stop-shop-returns-frontend
 complianceStatus: partial
 accessibilityProblems:
-  - Users may not be able to identify the structure and relation of content throughout the check your answers page
+  - Screen reader users may find that the current structure conveys three sets of data are present, which is not equivalent to the structure afforded to users visually, resulting in differing information being conveyed on the the check your answers page
 milestones:
-  - description: Users may not be able to identify the structure and relation of content throughout the check your answers page
-    date: 2026-11-30
-serviceLastTestedDate: 2026-11-17
+  - description: Screen reader users may find that the current structure conveys three sets of data are present, which is not equivalent to the structure afforded to users visually, resulting in differing information being conveyed on the the check your answers page
+    date: 2026-12-30
+serviceLastTestedDate: 2026-12-01
 statementVisibility: public
 statementCreatedDate: 2026-11-18
-statementLastUpdatedDate: 2026-11-18
+statementLastUpdatedDate: 2026-12-02
 
 businessArea: Borders & Trade
 ddc:
