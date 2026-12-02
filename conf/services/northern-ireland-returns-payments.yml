@@ -6,9 +6,9 @@ serviceUrl: /pay-vat-on-goods-sold-to-eu/northern-ireland-returns-payments
 contactFrontendServiceId: one-stop-shop-returns-frontend
 complianceStatus: partial
 accessibilityProblems:
-  - Screen reader users may find that the current structure conveys three sets of data are present, which is not equivalent to the structure afforded to users visually, resulting in differing information being conveyed on the the check your answers page
+  - Screen reader users may find that the current structure conveys three sets of data are present, which is not equivalent to the structure afforded to users visually, resulting in differing information being conveyed on the check your answers page
 milestones:
-  - description: Screen reader users may find that the current structure conveys three sets of data are present, which is not equivalent to the structure afforded to users visually, resulting in differing information being conveyed on the the check your answers page
+  - description: Screen reader users may find that the current structure conveys three sets of data are present, which is not equivalent to the structure afforded to users visually, resulting in differing information being conveyed on the check your answers page
     date: 2026-12-30
 serviceLastTestedDate: 2026-12-01
 statementVisibility: public
