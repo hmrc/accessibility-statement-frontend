@@ -12,11 +12,11 @@ accessibilityProblems:
   - The autocomplete feature was problematic for some screen reader users.
 milestones:
   - description: "The autocomplete feature was problematic for some screen reader users. Users browsing on Internet Explorer 11 with JAWS could not use the feature due to severe keyboard input lag, which also shut down Internet Explorer several times. This doesn’t meet WCAG 2.1 success criteria 4.1.2 (understanding Name, Role, Value)."
-    date: 2026-12-31
+    date: 2027-12-31
 serviceLastTestedDate: 2019-09-19
 statementVisibility: public
 statementCreatedDate: 2021-04-20
-statementLastUpdatedDate: 2026-07-30
+statementLastUpdatedDate: 2027-07-30
 businessArea: Customer Services Group (CSG)
 ddc: DDC Telford
 liveOrClassic: Live Services - Telford
