@@ -1,0 +1,24 @@
+serviceName: "Claim a reasonable excuse for late submission of your online VAT Return (WT2)"
+serviceHeaderName: "Claim a reasonable excuse for late submission of your online VAT Return (WT2)"
+serviceDescription: |
+  Use this form to tell HMRC why you submitted a VAT Return late and to ask us to consider a reasonable excuse.
+serviceDomain: www.tax.service.gov.uk
+serviceUrl: /submissions/new-form/claim-reasonable-excuse-for-late-submission-of-your-online-vat-return-wt2
+contactFrontendServiceId: GForm
+complianceStatus: partial
+accessibilityProblems:
+  - there may be some links, headings or labels that do not provide enough information about what to do next, or what happens next
+  - some error messages may not include all of the information you need to help you to correct an error
+milestones:
+  - description: |
+      Some links, headings and labels may not provide enough information about what to do next, or what happens next.
+      This does not meet WCAG 2.1 success criterion 2.4.6 (Headings and Labels) and success criterion 2.4.9 (Link Purpose).
+    date: 2027-03-31
+  - description: |
+      Some error messages may not include all of the information you need to help you to correct an error.
+      This does not meet WCAG 2.1 success criterion 3.3.3 (Error Suggestion).
+    date: 2027-03-31
+serviceLastTestedDate: 2026-12-16
+statementVisibility: public
+statementCreatedDate: 2026-12-16
+statementLastUpdatedDate: 2026-12-16
