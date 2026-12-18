@@ -1,0 +1,16 @@
+serviceName: Manage your financial institutions for CRS and FATCA
+serviceDescription: |
+  UK financial institutions may need to report information about certain accounts to HMRC. HMRC will then share this information with the relevant international tax authorities. The CRS and FATCA service allows these financial institutions to report online.
+  The Common Reporting Standard (CRS) is the framework for over 100 countries. The Foreign Account Tax Compliance Act (FATCA) is for the United States of America.
+serviceDomain: www.tax.service.gov.uk
+serviceUrl: /manage-your-crs-and-fatca-financial-institutions
+contactFrontendServiceId: crs-fatca-fi-management-frontend
+complianceStatus: full
+serviceLastTestedDate: 2025-08-08
+statementVisibility: public
+statementCreatedDate: 2026-12-16
+statementLastUpdatedDate: 2026-12-16
+businessArea: Customer Strategy & Tax Design (CS&TD)
+ddc: DDC Newcastle
+typeOfService: Public beta
+wcagVersion: 2.2 AA
