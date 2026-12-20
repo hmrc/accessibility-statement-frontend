@@ -1,0 +1,24 @@
+serviceName: "Apply for advance funding of Statutory Maternity Pay"
+serviceHeaderName: "Apply for advance funding of Statutory Maternity Pay"
+serviceDescription: |
+  Use this form to apply for advance funding of Statutory Maternity Pay as an employer or agent.
+serviceDomain: www.tax.service.gov.uk
+serviceUrl: /submissions/new-form/advance-funding-statutory-maternity-pay
+contactFrontendServiceId: GForm
+complianceStatus: partial
+accessibilityProblems:
+  - there may be some links, headings or labels that do not provide enough information about what to do next, or what happens next
+  - some error messages may not include all of the information you need to help you to correct an error
+milestones:
+  - description: |
+      Some links, headings and labels may not provide enough information about what to do next, or what happens next.
+      This does not meet WCAG 2.1 success criterion 2.4.6 (Headings and Labels) and success criterion 2.4.9 (Link Purpose).
+    date: 2027-03-31
+  - description: |
+      Some error messages may not include all of the information you need to help you to correct an error.
+      This does not meet WCAG 2.1 success criterion 3.3.3 (Error Suggestion).
+    date: 2027-03-31
+serviceLastTestedDate: 2026-12-20
+statementVisibility: public
+statementCreatedDate: 2026-12-20
+statementLastUpdatedDate: 2026-12-20
