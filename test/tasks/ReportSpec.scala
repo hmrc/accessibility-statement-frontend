@@ -58,7 +58,8 @@ class ReportSpec extends AnyWordSpec with Matchers with TryValues {
           s"https://www.qa.tax.service.gov.uk/accessibility-statement/with-automated-testing\ten\tWith Automated Testing\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$PartialCompliance\t2\t3\t2020-05-01\ttrue\t$Public\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes",
           s"https://www.qa.tax.service.gov.uk/accessibility-statement/draft-with-milestones\ten\tDraft With Milestones\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$PartialCompliance\t2\t1\t2020-05-01\tfalse\t$Draft\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes",
           s"https://www.qa.tax.service.gov.uk/accessibility-statement/noncompliant\ten\tNoncompliant\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$NoCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t1900-01-01\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes",
-          s"https://www.qa.tax.service.gov.uk/accessibility-statement/with-metadata\ten\tWith Metadata\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$FullCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t$ChiefDigitalAndInformationOfficer\t$DDCWorthing\t$LiveServicesWorthing\t$PublicBetaType\t2.1 AA\tYes"
+          s"https://www.qa.tax.service.gov.uk/accessibility-statement/with-metadata\ten\tWith Metadata\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$FullCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t$ChiefDigitalAndInformationOfficer\t$DDCWorthing\t$LiveServicesWorthing\t$PublicBetaType\t2.1 AA\tYes",
+          s"https://www.qa.tax.service.gov.uk/accessibility-statement/with-url\ten\tWith Report Accessibility Problem URL\thttps://www.tax.service.gov.uk/test/some.test.service\tsome-url\t$FullCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes"
         )
       )
 
@@ -68,7 +69,7 @@ class ReportSpec extends AnyWordSpec with Matchers with TryValues {
       import TestAccessibilityStatements.*
       val statementWithNewlines = englishStatement.copy(
         serviceName = "\nEnglish Test With Newline",
-        contactFrontendServiceId = "\nTest-Id-with-newline"
+        contactFrontendServiceId = Some("\nTest-Id-with-newline")
       )
 
       val repo           = TestAccessibilityStatementRepo(Seq(("service-with-newline", Lang("en"), statementWithNewlines)))
@@ -91,6 +92,7 @@ class ReportSpec extends AnyWordSpec with Matchers with TryValues {
           s"https://www.qa.tax.service.gov.uk/accessibility-statement/draft-with-milestones\ten\tDraft With Milestones\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$PartialCompliance\t2\t1\t2020-05-01\tfalse\t$Draft\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes",
           s"https://www.qa.tax.service.gov.uk/accessibility-statement/noncompliant\ten\tNoncompliant\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$NoCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t1900-01-01\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes",
           s"https://www.qa.tax.service.gov.uk/accessibility-statement/with-metadata\ten\tWith Metadata\thttps://www.tax.service.gov.uk/test/some.test.service\tsome.contact-frontend\t$FullCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t$ChiefDigitalAndInformationOfficer\t$DDCWorthing\t$LiveServicesWorthing\t$PublicBetaType\t2.1 AA\tYes",
+          s"https://www.qa.tax.service.gov.uk/accessibility-statement/with-url\ten\tWith Report Accessibility Problem URL\thttps://www.tax.service.gov.uk/test/some.test.service\tsome-url\t$FullCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes",
           s"https://www.qa.tax.service.gov.uk/accessibility-statement/service-with-newline\ten\tEnglish Test With Newline\thttps://www.tax.service.gov.uk/test/some.test.service\tTest-Id-with-newline\t$FullCompliance\t0\t0\t1900-01-01\tfalse\t$Public\t2020-02-28\t2020-03-15\t2020-05-01\t$HMRC\t1987-04-01\t1987\t\t\t\t\t2.1 AA\tYes"
         )
       )

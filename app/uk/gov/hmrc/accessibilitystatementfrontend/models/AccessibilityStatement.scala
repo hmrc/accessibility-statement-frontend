@@ -28,7 +28,7 @@ case class AccessibilityStatement(
   serviceDescription: String,
   serviceDomain: String,
   serviceUrl: String,
-  contactFrontendServiceId: String,
+  contactFrontendServiceId: Option[String],
   complianceStatus: ComplianceStatus,
   accessibilityProblems: Option[Seq[String]],
   milestones: Option[Seq[Milestone]],
@@ -43,13 +43,20 @@ case class AccessibilityStatement(
   ddc: Option[DDC],
   liveOrClassic: Option[LiveOrClassic],
   typeOfService: Option[TypeOfService],
-  wcagVersion: WCAGVersion = WCAG21AA
+  wcagVersion: WCAGVersion = WCAG21AA,
+  reportAccessibilityProblemUrl: Option[String] = None
 ) extends Ordered[AccessibilityStatement] {
 
   val statementTemplate: StatementType = statementType match {
     case Some(st) => st
     case _        => HMRC
   }
+
+  val setContactFrontendServiceId: String =
+    contactFrontendServiceId.filterNot(_.isEmpty) match {
+      case Some(id) => id
+      case None     => reportAccessibilityProblemUrl.get
+    }
 
   val displayAutomatedTestingOnlyContent: Boolean = automatedTestingOnly.getOrElse(false)
 
@@ -97,7 +104,7 @@ object AccessibilityStatement {
     serviceDescription: String,
     serviceDomain: String,
     serviceUrl: String,
-    contactFrontendServiceId: String,
+    contactFrontendServiceId: Option[String],
     complianceStatus: String,
     statementVisibility: String,
     wcagVersion: String,
@@ -105,14 +112,21 @@ object AccessibilityStatement {
     businessArea: String,
     ddc: String,
     typeOfService: String,
-    liveOrClassic: String
-  ): AccessibilityStatement =
+    liveOrClassic: String,
+    reportAccessibilityProblemUrl: Option[String]
+  ): AccessibilityStatement = {
+
+    val hasReportUrl = reportAccessibilityProblemUrl.exists(_.trim.nonEmpty)
+    val effectiveContactFrontendServiceId =
+      if (hasReportUrl) None
+      else contactFrontendServiceId
+
     AccessibilityStatement(
       serviceName = serviceName,
       serviceDescription = serviceDescription,
       serviceDomain = serviceDomain,
       serviceUrl = serviceUrl,
-      contactFrontendServiceId = contactFrontendServiceId,
+      contactFrontendServiceId = effectiveContactFrontendServiceId,
       complianceStatus = ComplianceStatus.values.find(_.value == complianceStatus).get,
       accessibilityProblems =
         if (accessibilityProblems.isEmpty) None else Some(accessibilityProblems.split("\r\n").toSeq),
@@ -165,12 +179,14 @@ object AccessibilityStatement {
         case "publicBeta"      => Some(PublicBetaType)
         case _                 => None
       },
-      wcagVersion = WCAGVersion.values.find(_.version == wcagVersion).getOrElse(WCAG21AA)
+      wcagVersion = WCAGVersion.values.find(_.version == wcagVersion).getOrElse(WCAG21AA),
+      reportAccessibilityProblemUrl = reportAccessibilityProblemUrl.filterNot(_.isEmpty)
     )
+  }
 
   def unapplyForm(
     statement: AccessibilityStatement
-  ): Option[(String, String, String, String, String, String, String, String, String, String, String, String, String)] =
+  ): Option[(String, String, String, String, Option[String], String, String, String, String, String, String, String, String, Option[String])] =
     Some(
       (
         statement.serviceName,
@@ -185,26 +201,28 @@ object AccessibilityStatement {
         statement.businessArea.map(_.value).getOrElse(""),
         statement.ddc.map(_.value).getOrElse(""),
         statement.typeOfService.map(_.value).getOrElse(""),
-        statement.liveOrClassic.map(_.value).getOrElse("")
+        statement.liveOrClassic.map(_.value).getOrElse(""),
+        statement.reportAccessibilityProblemUrl
       )
     )
 
   val form: Form[AccessibilityStatement] =
     Form.apply(
       mapping(
-        "serviceName"              -> text.verifying("Service Name must not be empty", _.trim.nonEmpty),
-        "serviceDescription"       -> text.verifying("Service Description must not be empty", _.trim.nonEmpty),
-        "serviceDomain"            -> text.verifying("Service Domain must not be empty", _.trim.nonEmpty),
-        "serviceUrl"               -> text.verifying("Service URL must not be empty", _.trim.nonEmpty),
-        "contactFrontendServiceId" -> text.verifying("contactFrontendServiceId must not be empty", _.trim.nonEmpty),
-        "complianceStatus"         -> text,
-        "statementVisibility"      -> text,
-        "wcagVersion"              -> text,
-        "accessibilityProblems"    -> text,
-        "businessArea"             -> text,
-        "ddc"                      -> text,
-        "typeOfService"            -> text,
-        "liveOrClassic"            -> text
+        "serviceName"                     -> text.verifying("Service Name must not be empty", _.trim.nonEmpty),
+        "serviceDescription"              -> text.verifying("Service Description must not be empty", _.trim.nonEmpty),
+        "serviceDomain"                   -> text.verifying("Service Domain must not be empty", _.trim.nonEmpty),
+        "serviceUrl"                      -> text.verifying("Service URL must not be empty", _.trim.nonEmpty),
+        "contactFrontendServiceId"        -> optional(text.verifying("contactFrontendServiceId must not be empty", _.trim.nonEmpty)),
+        "complianceStatus"                -> text,
+        "statementVisibility"             -> text,
+        "wcagVersion"                     -> text,
+        "accessibilityProblems"           -> text,
+        "businessArea"                    -> text,
+        "ddc"                             -> text,
+        "typeOfService"                   -> text,
+        "liveOrClassic"                   -> text,
+        "reportAccessibilityProblemUrl"   -> optional(text.verifying("reportAccessibilityProblemUrl must not be empty if defined", _.trim.nonEmpty))
       )(AccessibilityStatement.applyForm)(AccessibilityStatement.unapplyForm)
     )
 }

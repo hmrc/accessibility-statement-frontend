@@ -27,7 +27,7 @@ object TestAccessibilityStatements {
     serviceDomain = "www.tax.service.gov.uk/test/",
     serviceUrl = "some.test.service",
     statementType = None,
-    contactFrontendServiceId = s"some.contact-frontend",
+    contactFrontendServiceId = Some(s"some.contact-frontend"),
     complianceStatus = FullCompliance,
     accessibilityProblems = None,
     milestones = None,
@@ -101,5 +101,10 @@ object TestAccessibilityStatements {
     businessArea = Some(ChiefDigitalAndInformationOfficer),
     liveOrClassic = Some(LiveServicesWorthing),
     typeOfService = Some(PublicBetaType)
+  )
+
+  val withReportAccessibilityProblemUrl = englishOnlyStatement.copy(
+    serviceName = "With Report Accessibility Problem URL",
+    reportAccessibilityProblemUrl = Some("some-url")
   )
 }

@@ -509,7 +509,7 @@ class StatementPageSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
       serviceDomain = "www.tax.service.gov.uk",
       serviceUrl = "/fully-accessible",
       statementType = None,
-      contactFrontendServiceId = "fas",
+      contactFrontendServiceId = Some("fas"),
       complianceStatus = FullCompliance,
       accessibilityProblems = None,
       milestones = None,
@@ -593,7 +593,7 @@ class StatementPageSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
       serviceDomain = "www.tax.service.gov.uk",
       serviceUrl = "/partially-accessible",
       statementType = None,
-      contactFrontendServiceId = "pas",
+      contactFrontendServiceId = Some("pas"),
       complianceStatus = PartialCompliance,
       automatedTestingOnly = Some(false),
       accessibilityProblems = Some(
@@ -671,7 +671,7 @@ class StatementPageSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
         serviceDescription = "Automated accessible description.",
         serviceDomain = "www.tax.service.gov.uk",
         serviceUrl = "/automated-accessible",
-        contactFrontendServiceId = "aas",
+        contactFrontendServiceId = Some("aas"),
         automatedTestingDetails = Some("This service was tested using automated tools only."),
         automatedTestingOnly = Some(true)
       )
@@ -688,7 +688,7 @@ class StatementPageSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
       serviceName = "non accessible service name",
       serviceDescription = "Non accessible description.",
       serviceUrl = "/non-accessible",
-      contactFrontendServiceId = "nas",
+      contactFrontendServiceId = Some("nas"),
       complianceStatus = NoCompliance
     )
 

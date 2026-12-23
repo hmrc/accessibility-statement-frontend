@@ -66,7 +66,7 @@ class AccessibilityStatementsRepoSpec
     serviceDomain = "www.tax.service.gov.uk",
     serviceUrl = "/disguised-remuneration",
     statementType = None,
-    contactFrontendServiceId = "disguised-remuneration",
+    contactFrontendServiceId = Some("disguised-remuneration"),
     complianceStatus = FullCompliance,
     automatedTestingOnly = Some(false),
     accessibilityProblems = None,

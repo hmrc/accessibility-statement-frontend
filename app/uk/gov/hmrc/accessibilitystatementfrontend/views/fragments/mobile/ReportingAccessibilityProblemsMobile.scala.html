@@ -25,7 +25,10 @@
 @import statement.*
 
 @accessibilityProblemUrl=@{
-  serviceNavigationConfig.propagateViaQueryParam(reportAccessibilityProblemLink(appConfig.reportAccessibilityProblemUrl, statement.contactFrontendServiceId, referrerUrl))
+    statement.reportAccessibilityProblemUrl match {
+        case Some(url) => url
+        case _ => serviceNavigationConfig.propagateViaQueryParam(reportAccessibilityProblemLink(appConfig.reportAccessibilityProblemUrl, statement.contactFrontendServiceId.get, referrerUrl))
+    }
 }
 
 <h2 class="govuk-heading-l">@{messages("reporting.heading.app")}</h2>
