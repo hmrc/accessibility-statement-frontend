@@ -34,7 +34,7 @@ class AccessibilityStatementYamlParserSpec extends AnyWordSpec with Matchers wit
     serviceDomain = "www.tax.service.gov.uk",
     serviceUrl = "/disguised-remuneration",
     statementType = None,
-    contactFrontendServiceId = "disguised-remuneration",
+    contactFrontendServiceId = Some("disguised-remuneration"),
     complianceStatus = FullCompliance,
     accessibilityProblems = None,
     milestones = None,
@@ -129,7 +129,7 @@ class AccessibilityStatementYamlParserSpec extends AnyWordSpec with Matchers wit
         fullyAccessibleStatement.copy(
           statementVisibility = Public,
           serviceUrl = "/voa",
-          contactFrontendServiceId = "voa",
+          contactFrontendServiceId = Some("voa"),
           statementType = Some(VOA)
         )
       )
@@ -154,7 +154,7 @@ class AccessibilityStatementYamlParserSpec extends AnyWordSpec with Matchers wit
         fullyAccessibleStatement.copy(
           statementVisibility = Public,
           serviceUrl = "/c-hgv",
-          contactFrontendServiceId = "c-hgv",
+          contactFrontendServiceId = Some("c-hgv"),
           statementType = Some(CHGV)
         )
       )
@@ -225,7 +225,7 @@ class AccessibilityStatementYamlParserSpec extends AnyWordSpec with Matchers wit
           serviceDomain = "www.tax.service.gov.uk",
           serviceUrl = "/pay",
           statementType = None,
-          contactFrontendServiceId = "pay-frontend",
+          contactFrontendServiceId = Some("pay-frontend"),
           complianceStatus = PartialCompliance,
           automatedTestingOnly = None,
           accessibilityProblems = Some(
@@ -298,7 +298,7 @@ class AccessibilityStatementYamlParserSpec extends AnyWordSpec with Matchers wit
           serviceDomain = "www.tax.service.gov.uk",
           serviceUrl = "/pay",
           statementType = None,
-          contactFrontendServiceId = "pay-frontend",
+          contactFrontendServiceId = Some("pay-frontend"),
           complianceStatus = PartialCompliance,
           automatedTestingOnly = Some(true),
           accessibilityProblems = Some(
@@ -353,7 +353,7 @@ class AccessibilityStatementYamlParserSpec extends AnyWordSpec with Matchers wit
           serviceDomain = "www.tax.service.gov.uk",
           serviceUrl = "/discounted-doughnuts",
           statementType = None,
-          contactFrontendServiceId = "discounted-doughnuts",
+          contactFrontendServiceId = Some("discounted-doughnuts"),
           complianceStatus = NoCompliance,
           automatedTestingOnly = None,
           accessibilityProblems = None,

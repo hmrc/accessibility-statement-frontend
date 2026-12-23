@@ -75,6 +75,7 @@ case class TestAccessibilityStatementRepo(
       ("with-automated-testing", en, withAutomatedTesting),
       ("draft-with-milestones", en, draftWithMilestones),
       ("noncompliant", en, nonCompliant),
-      ("with-metadata", en, withMetadata)
+      ("with-metadata", en, withMetadata),
+      ("with-url", en, withReportAccessibilityProblemUrl)
     ) ++ additionalStatements
 }

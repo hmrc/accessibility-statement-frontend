@@ -46,7 +46,7 @@ class AccessibilityStatementsRepoISpec extends AnyWordSpec with Matchers with Ei
     serviceDomain = "www.example.com",
     serviceUrl = "/foo",
     statementType = None,
-    contactFrontendServiceId = "foo",
+    contactFrontendServiceId = Some("foo"),
     complianceStatus = FullCompliance,
     automatedTestingOnly = None,
     accessibilityProblems = None,
@@ -70,7 +70,7 @@ class AccessibilityStatementsRepoISpec extends AnyWordSpec with Matchers with Ei
     serviceDomain = "www.example.com",
     serviceUrl = "/bar",
     statementType = None,
-    contactFrontendServiceId = "bar",
+    contactFrontendServiceId = Some("bar"),
     complianceStatus = PartialCompliance,
     automatedTestingOnly = None,
     accessibilityProblems = Some(

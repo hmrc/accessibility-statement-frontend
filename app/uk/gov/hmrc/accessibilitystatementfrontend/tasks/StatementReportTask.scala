@@ -87,7 +87,10 @@ class StatementReportTask @Inject() (
       languageCode,
       serviceName,
       serviceAbsoluteUrl,
-      contactFrontendServiceId,
+      reportAccessibilityProblemUrl match {
+        case Some(url) => url
+        case None      => contactFrontendServiceId.get
+      },
       complianceStatus.toString,
       problemsCount,
       milestoneCount,
